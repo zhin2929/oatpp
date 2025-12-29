@@ -9,16 +9,13 @@ Write-Host ""
 # 设置当前目录
 Set-Location $PSScriptRoot
 
-# 设置安装目录
-$INSTALL_DIR = Join-Path $PSScriptRoot "install"
-
-Write-Host "安装目录: $INSTALL_DIR" -ForegroundColor Green
 Write-Host ""
 
 # ====================================
 # 编译 x64 Debug
 # ====================================
 Write-Host "[1/4] 正在配置 x64 Debug..." -ForegroundColor Yellow
+$INSTALL_DIR = Join-Path $PSScriptRoot "install\x64-debug"
 $buildDir = "build\x64-debug"
 if (-not (Test-Path $buildDir)) {
   New-Item -ItemType Directory -Path $buildDir -Force | Out-Null
@@ -55,6 +52,7 @@ Write-Host ""
 # 编译 x64 Release
 # ====================================
 Write-Host "[2/4] 正在配置 x64 Release..." -ForegroundColor Yellow
+$INSTALL_DIR = Join-Path $PSScriptRoot "install\x64-release"
 $buildDir = "build\x64-release"
 if (-not (Test-Path $buildDir)) {
   New-Item -ItemType Directory -Path $buildDir -Force | Out-Null
@@ -91,6 +89,7 @@ Write-Host ""
 # 编译 x86 Debug
 # ====================================
 Write-Host "[3/4] 正在配置 x86 Debug..." -ForegroundColor Yellow
+$INSTALL_DIR = Join-Path $PSScriptRoot "install\x86-debug"
 $buildDir = "build\x86-debug"
 if (-not (Test-Path $buildDir)) {
   New-Item -ItemType Directory -Path $buildDir -Force | Out-Null
@@ -127,6 +126,7 @@ Write-Host ""
 # 编译 x86 Release
 # ====================================
 Write-Host "[4/4] 正在配置 x86 Release..." -ForegroundColor Yellow
+$INSTALL_DIR = Join-Path $PSScriptRoot "install\x86-release"
 $buildDir = "build\x86-release"
 if (-not (Test-Path $buildDir)) {
   New-Item -ItemType Directory -Path $buildDir -Force | Out-Null
@@ -171,8 +171,11 @@ Write-Host "  - build\x64-debug\    (x64 Debug 构建)" -ForegroundColor White
 Write-Host "  - build\x64-release\  (x64 Release 构建)" -ForegroundColor White
 Write-Host "  - build\x86-debug\    (x86 Debug 构建)" -ForegroundColor White
 Write-Host "  - build\x86-release\  (x86 Release 构建)" -ForegroundColor White
-Write-Host "  - install\            (所有版本安装目录)" -ForegroundColor White
 Write-Host ""
-Write-Host "库文件位置: $INSTALL_DIR\lib\oatpp-1.4.0\" -ForegroundColor Green
+Write-Host "库文件位置:" -ForegroundColor Green
+Write-Host "  - install\x64-debug\lib\oatpp-1.4.0\    (x64 Debug)" -ForegroundColor White
+Write-Host "  - install\x64-release\lib\oatpp-1.4.0\  (x64 Release)" -ForegroundColor White
+Write-Host "  - install\x86-debug\lib\oatpp-1.4.0\    (x86 Debug)" -ForegroundColor White
+Write-Host "  - install\x86-release\lib\oatpp-1.4.0\  (x86 Release)" -ForegroundColor White
 Write-Host ""
 Read-Host "按任意键退出"
